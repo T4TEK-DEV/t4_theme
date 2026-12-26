@@ -22,7 +22,7 @@
     <!-- 3. Report Title — replace "Odoo Report" default -->
     <template id="t4_report_debrand" inherit_id="web.report_layout" name="T4 Debrand Report Title">
         <xpath expr="//title" position="replace">
-            <title><t t-esc="title or (request.env.company.t4_brand_name or 'T4 ERP') + ' Report'"/></title>
+            <title><t t-esc="title or (res_company.t4_brand_name or 'T4 ERP') + ' Report'"/></title>
         </xpath>
     </template>
 

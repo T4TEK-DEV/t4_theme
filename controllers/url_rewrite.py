@@ -78,6 +78,9 @@ def _patch_session_info():
 
     def patched_session_info(self):
         result = _original_session_info(self)
+        # Bản vá dùng chung cho cả tiến trình: database không cài t4_theme thì bỏ qua
+        if 't4_theme' not in self.env.registry._init_modules:
+            return result
         try:
             result['t4_theme_loaded'] = True
             # sudo: read system parameter for URL prefix (no user-specific data)
